@@ -1,0 +1,71 @@
+[package]
+name = "dop-ensemble"
+version = "0.1.0"
+edition = "2021"
+description = "DOP-Ensemble: Divergent–Originality–Precision Ensemble Framework for Generative Language Models"
+authors = ["DOP-Ensemble Authors"]
+license = "Apache-2.0"
+repository = "https://github.com/Solar2004/dop-ensemble"
+documentation = "https://github.com/Solar2004/dop-ensemble#readme"
+readme = "README.md"
+keywords = ["ai", "llm", "generative-ai", "creativity", "ensemble", "multi-agent"]
+categories = ["artificial-intelligence", "machine-learning"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# HTTP client for LLM APIs
+reqwest = { version = "0.11", features = ["json"] }
+
+# Async trait support
+async-trait = "0.1"
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Vector embeddings (optional, can be simulated)
+# Once implemented, would use: sentence-transformers or similar
+
+# CLI
+clap = { version = "4.4", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Random for sampling
+rand = "0.8"
+
+# For async iteration
+futures = "0.3"
+
+[dev-dependencies]
+tokio-test = "0.4"
+mockall = "0.12"
+
+[features]
+default = ["std"]
+std = []
+
+# Enable WASM support
+# wasm = ["serde/wasm"]
+
+[lib]
+name = "dop_ensemble"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dop-ensemble"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
